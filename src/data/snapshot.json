@@ -1,0 +1,481 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-11-20T12:00:00.000Z",
+  "datasetRevision": "ba4fc53a5c5c9c3875054c79e3d5c16c8a190747",
+  "sourceStatus": "bootstrap",
+  "boards": [
+    {
+      "id": "text_style_control/overall",
+      "config": "text_style_control",
+      "category": "overall",
+      "title": "Overall",
+      "sourceUrl": "https://example.invalid/model-signal-synthetic",
+      "publishedAt": "2026-11-20",
+      "metricLabel": "Demo score",
+      "models": [
+        {
+          "id": "demo-orbit",
+          "name": "Orbit Demo",
+          "organization": "demo-labs",
+          "license": "Synthetic example",
+          "sourceRank": 1,
+          "score": 1284,
+          "lower": 1272,
+          "upper": 1296,
+          "count": 420,
+          "countLabel": "votes"
+        },
+        {
+          "id": "demo-cascade",
+          "name": "Cascade Demo",
+          "organization": "demo-labs",
+          "license": "Synthetic example",
+          "sourceRank": 2,
+          "score": 1261,
+          "lower": 1248,
+          "upper": 1274,
+          "count": 384,
+          "countLabel": "votes"
+        },
+        {
+          "id": "demo-harbor",
+          "name": "Harbor Demo",
+          "organization": "demo-labs",
+          "license": null,
+          "sourceRank": 3,
+          "score": 1238,
+          "lower": 1224,
+          "upper": 1252,
+          "count": 351,
+          "countLabel": "votes"
+        }
+      ]
+    },
+    {
+      "id": "text_style_control/coding",
+      "config": "text_style_control",
+      "category": "coding",
+      "title": "Coding",
+      "sourceUrl": "https://example.invalid/model-signal-synthetic",
+      "publishedAt": "2026-11-20",
+      "metricLabel": "Demo score",
+      "models": [
+        {
+          "id": "demo-cascade",
+          "name": "Cascade Demo",
+          "organization": "demo-labs",
+          "license": "Synthetic example",
+          "sourceRank": 1,
+          "score": 1302,
+          "lower": 1290,
+          "upper": 1314,
+          "count": 415,
+          "countLabel": "votes"
+        },
+        {
+          "id": "demo-orbit",
+          "name": "Orbit Demo",
+          "organization": "demo-labs",
+          "license": "Synthetic example",
+          "sourceRank": 2,
+          "score": 1273,
+          "lower": 1260,
+          "upper": 1286,
+          "count": 398,
+          "countLabel": "votes"
+        },
+        {
+          "id": "demo-harbor",
+          "name": "Harbor Demo",
+          "organization": "demo-labs",
+          "license": null,
+          "sourceRank": 3,
+          "score": 1244,
+          "lower": 1229,
+          "upper": 1259,
+          "count": 340,
+          "countLabel": "votes"
+        }
+      ]
+    },
+    {
+      "id": "webdev/overall",
+      "config": "webdev",
+      "category": "overall",
+      "title": "Overall",
+      "sourceUrl": "https://example.invalid/model-signal-synthetic",
+      "publishedAt": "2026-11-20",
+      "metricLabel": "Demo score",
+      "models": [
+        {
+          "id": "demo-harbor",
+          "name": "Harbor Demo",
+          "organization": "demo-labs",
+          "license": null,
+          "sourceRank": 1,
+          "score": 1295,
+          "lower": 1283,
+          "upper": 1307,
+          "count": 376,
+          "countLabel": "votes"
+        },
+        {
+          "id": "demo-cascade",
+          "name": "Cascade Demo",
+          "organization": "demo-labs",
+          "license": "Synthetic example",
+          "sourceRank": 2,
+          "score": 1277,
+          "lower": 1264,
+          "upper": 1290,
+          "count": 363,
+          "countLabel": "votes"
+        },
+        {
+          "id": "demo-orbit",
+          "name": "Orbit Demo",
+          "organization": "demo-labs",
+          "license": "Synthetic example",
+          "sourceRank": 3,
+          "score": 1256,
+          "lower": 1242,
+          "upper": 1270,
+          "count": 332,
+          "countLabel": "votes"
+        }
+      ]
+    },
+    {
+      "id": "document/overall",
+      "config": "document",
+      "category": "overall",
+      "title": "Overall",
+      "sourceUrl": "https://example.invalid/model-signal-synthetic",
+      "publishedAt": "2026-11-20",
+      "metricLabel": "Demo score",
+      "models": [
+        {
+          "id": "demo-orbit",
+          "name": "Orbit Demo",
+          "organization": "demo-labs",
+          "license": "Synthetic example",
+          "sourceRank": 1,
+          "score": 1288,
+          "lower": 1276,
+          "upper": 1300,
+          "count": 406,
+          "countLabel": "votes"
+        },
+        {
+          "id": "demo-harbor",
+          "name": "Harbor Demo",
+          "organization": "demo-labs",
+          "license": null,
+          "sourceRank": 2,
+          "score": 1265,
+          "lower": 1251,
+          "upper": 1279,
+          "count": 359,
+          "countLabel": "votes"
+        },
+        {
+          "id": "demo-cascade",
+          "name": "Cascade Demo",
+          "organization": "demo-labs",
+          "license": "Synthetic example",
+          "sourceRank": 3,
+          "score": 1249,
+          "lower": 1235,
+          "upper": 1263,
+          "count": 321,
+          "countLabel": "votes"
+        }
+      ]
+    },
+    {
+      "id": "search/overall",
+      "config": "search",
+      "category": "overall",
+      "title": "Overall",
+      "sourceUrl": "https://example.invalid/model-signal-synthetic",
+      "publishedAt": "2026-11-20",
+      "metricLabel": "Demo score",
+      "models": [
+        {
+          "id": "demo-cascade",
+          "name": "Cascade Demo",
+          "organization": "demo-labs",
+          "license": "Synthetic example",
+          "sourceRank": 1,
+          "score": 1276,
+          "lower": 1263,
+          "upper": 1289,
+          "count": 375,
+          "countLabel": "votes"
+        },
+        {
+          "id": "demo-orbit",
+          "name": "Orbit Demo",
+          "organization": "demo-labs",
+          "license": "Synthetic example",
+          "sourceRank": 2,
+          "score": 1259,
+          "lower": 1246,
+          "upper": 1272,
+          "count": 347,
+          "countLabel": "votes"
+        },
+        {
+          "id": "demo-harbor",
+          "name": "Harbor Demo",
+          "organization": "demo-labs",
+          "license": null,
+          "sourceRank": 3,
+          "score": 1235,
+          "lower": 1221,
+          "upper": 1249,
+          "count": 304,
+          "countLabel": "votes"
+        }
+      ]
+    },
+    {
+      "id": "text_to_video/overall",
+      "config": "text_to_video",
+      "category": "overall",
+      "title": "Overall",
+      "sourceUrl": "https://example.invalid/model-signal-synthetic",
+      "publishedAt": "2026-11-20",
+      "metricLabel": "Demo score",
+      "models": [
+        {
+          "id": "demo-harbor",
+          "name": "Harbor Demo",
+          "organization": "demo-labs",
+          "license": null,
+          "sourceRank": 1,
+          "score": 1281,
+          "lower": 1268,
+          "upper": 1294,
+          "count": 392,
+          "countLabel": "votes"
+        },
+        {
+          "id": "demo-orbit",
+          "name": "Orbit Demo",
+          "organization": "demo-labs",
+          "license": "Synthetic example",
+          "sourceRank": 2,
+          "score": 1268,
+          "lower": 1255,
+          "upper": 1281,
+          "count": 343,
+          "countLabel": "votes"
+        },
+        {
+          "id": "demo-cascade",
+          "name": "Cascade Demo",
+          "organization": "demo-labs",
+          "license": "Synthetic example",
+          "sourceRank": 3,
+          "score": 1241,
+          "lower": 1227,
+          "upper": 1255,
+          "count": 298,
+          "countLabel": "votes"
+        }
+      ]
+    },
+    {
+      "id": "image_to_video/overall",
+      "config": "image_to_video",
+      "category": "overall",
+      "title": "Overall",
+      "sourceUrl": "https://example.invalid/model-signal-synthetic",
+      "publishedAt": "2026-11-20",
+      "metricLabel": "Demo score",
+      "models": [
+        {
+          "id": "demo-orbit",
+          "name": "Orbit Demo",
+          "organization": "demo-labs",
+          "license": "Synthetic example",
+          "sourceRank": 1,
+          "score": 1286,
+          "lower": 1274,
+          "upper": 1298,
+          "count": 388,
+          "countLabel": "votes"
+        },
+        {
+          "id": "demo-cascade",
+          "name": "Cascade Demo",
+          "organization": "demo-labs",
+          "license": "Synthetic example",
+          "sourceRank": 2,
+          "score": 1262,
+          "lower": 1249,
+          "upper": 1275,
+          "count": 337,
+          "countLabel": "votes"
+        },
+        {
+          "id": "demo-harbor",
+          "name": "Harbor Demo",
+          "organization": "demo-labs",
+          "license": null,
+          "sourceRank": 3,
+          "score": 1240,
+          "lower": 1226,
+          "upper": 1254,
+          "count": 291,
+          "countLabel": "votes"
+        }
+      ]
+    },
+    {
+      "id": "video_edit/overall",
+      "config": "video_edit",
+      "category": "overall",
+      "title": "Overall",
+      "sourceUrl": "https://example.invalid/model-signal-synthetic",
+      "publishedAt": "2026-11-20",
+      "metricLabel": "Demo score",
+      "models": [
+        {
+          "id": "demo-cascade",
+          "name": "Cascade Demo",
+          "organization": "demo-labs",
+          "license": "Synthetic example",
+          "sourceRank": 1,
+          "score": 1290,
+          "lower": 1277,
+          "upper": 1303,
+          "count": 401,
+          "countLabel": "votes"
+        },
+        {
+          "id": "demo-harbor",
+          "name": "Harbor Demo",
+          "organization": "demo-labs",
+          "license": null,
+          "sourceRank": 2,
+          "score": 1269,
+          "lower": 1255,
+          "upper": 1283,
+          "count": 348,
+          "countLabel": "votes"
+        },
+        {
+          "id": "demo-orbit",
+          "name": "Orbit Demo",
+          "organization": "demo-labs",
+          "license": "Synthetic example",
+          "sourceRank": 3,
+          "score": 1247,
+          "lower": 1233,
+          "upper": 1261,
+          "count": 309,
+          "countLabel": "votes"
+        }
+      ]
+    },
+    {
+      "id": "text_to_image/overall",
+      "config": "text_to_image",
+      "category": "overall",
+      "title": "Overall",
+      "sourceUrl": "https://example.invalid/model-signal-synthetic",
+      "publishedAt": "2026-11-20",
+      "metricLabel": "Demo score",
+      "models": [
+        {
+          "id": "demo-harbor",
+          "name": "Harbor Demo",
+          "organization": "demo-labs",
+          "license": null,
+          "sourceRank": 1,
+          "score": 1279,
+          "lower": 1266,
+          "upper": 1292,
+          "count": 369,
+          "countLabel": "votes"
+        },
+        {
+          "id": "demo-orbit",
+          "name": "Orbit Demo",
+          "organization": "demo-labs",
+          "license": "Synthetic example",
+          "sourceRank": 2,
+          "score": 1258,
+          "lower": 1245,
+          "upper": 1271,
+          "count": 326,
+          "countLabel": "votes"
+        },
+        {
+          "id": "demo-cascade",
+          "name": "Cascade Demo",
+          "organization": "demo-labs",
+          "license": "Synthetic example",
+          "sourceRank": 3,
+          "score": 1239,
+          "lower": 1224,
+          "upper": 1254,
+          "count": 286,
+          "countLabel": "votes"
+        }
+      ]
+    },
+    {
+      "id": "agent/overall",
+      "config": "agent",
+      "category": "overall",
+      "title": "Overall",
+      "sourceUrl": "https://example.invalid/model-signal-synthetic",
+      "publishedAt": "2026-11-20",
+      "metricLabel": "Demo agent score",
+      "models": [
+        {
+          "id": "demo-orbit",
+          "name": "Orbit Demo",
+          "organization": "demo-labs",
+          "license": "Synthetic example",
+          "sourceRank": 1,
+          "score": 84.6,
+          "lower": 81.8,
+          "upper": 87.4,
+          "count": 218,
+          "countLabel": "observations"
+        },
+        {
+          "id": "demo-cascade",
+          "name": "Cascade Demo",
+          "organization": "demo-labs",
+          "license": "Synthetic example",
+          "sourceRank": 2,
+          "score": 81.2,
+          "lower": 78.3,
+          "upper": 84.1,
+          "count": 194,
+          "countLabel": "observations"
+        },
+        {
+          "id": "demo-harbor",
+          "name": "Harbor Demo",
+          "organization": "demo-labs",
+          "license": null,
+          "sourceRank": 3,
+          "score": 77.9,
+          "lower": 74.7,
+          "upper": 81.1,
+          "count": 171,
+          "countLabel": "observations"
+        }
+      ]
+    }
+  ],
+  "news": [],
+  "newsStatus": "unavailable",
+  "history": []
+}

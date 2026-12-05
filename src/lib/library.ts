@@ -1,0 +1,5 @@
+import {modelLibraryContract} from './library-runtime.mjs';
+export interface OpenWeightModel {id:string;name:string;provider:string;organization:string;url:string;license:string;licenseUrl:string;revision:string;weights:'public';releaseDate:null;repositoryCreatedAt:string|null;verifiedAt:string;verification:'reviewed'|'repository-metadata'}
+export interface PublishedEvaluation {id:string;name:string;publisher:string;version:string;publishedAt:string;url:string;artifactUrl:string;license:string;licenseUrl:string;note:string;metrics:Array<{id:string;label:string;maximum:number}>;rows:Array<{model:string;scores:Record<string,number|null>}>}
+export interface ModelLibrary {schemaVersion:1;checkedAt:string;models:OpenWeightModel[];evaluations:PublishedEvaluation[];discoveries:Array<{title:string;url:string;publisher:string;publishedAt:string;kind:'community'}>;feeds:Array<{name:string;status:'live'|'unavailable'}>}
+export function parseLibrary(value:unknown,now=new Date()):ModelLibrary{return modelLibraryContract.validateLibrary(value,now) as ModelLibrary}

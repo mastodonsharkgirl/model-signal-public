@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.astro/
+.tmp-*.parquet
+.env
+test-results/
+playwright-report/
+output/
+.wrangler/

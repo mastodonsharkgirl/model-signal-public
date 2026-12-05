@@ -1,0 +1,13 @@
+---
+import ModelSignal from '../components/ModelSignal';
+import snapshot from '../data/snapshot.json';
+import library from '../data/library.json';
+import { parseSnapshot } from '../lib/normalize';
+import { parseLibrary } from '../lib/library';
+import '../styles/global.css';
+import { appUrl } from '../lib/app-url';
+---
+<html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="description" content="Compare fictional model scores across synthetic task boards in the Model Signal demo." /><title>Model Signal — Synthetic comparison demo</title><link rel="icon" href={appUrl('favicon.svg')} type="image/svg+xml"/><link rel="preload" href={appUrl('fonts/InterVariable-latin.woff2')} as="font" type="font/woff2" crossorigin/><link rel="preload" href={appUrl('fonts/ManropeVariable-latin.woff2')} as="font" type="font/woff2" crossorigin/><script is:inline src={appUrl('theme-init.js')}></script></head>
+<body>
+  <ModelSignal client:load initialSnapshot={parseSnapshot(snapshot)} initialLibrary={parseLibrary(library)} />
+</body></html>

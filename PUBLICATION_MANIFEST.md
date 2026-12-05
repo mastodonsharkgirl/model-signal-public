@@ -1,0 +1,21 @@
+# Publication manifest
+
+This source snapshot uses fictional data and an MIT licence. Third-party fonts retain the terms in THIRD_PARTY_NOTICES.md.
+
+## Included
+
+- Static Astro/React interface and local fonts.
+- A synthetic snapshot and empty model library.
+- Pure validation and presentation code needed to render the demo.
+- Unit and browser checks for local-only behavior and accessible interaction.
+
+## Deliberately excluded
+
+- Original repository history and every private operational file.
+- Any production or Cloudflare configuration, namespace/table identifier, KV binding, deployment command, endpoint, credential reference, log, backup, and archive dataset.
+- All collector, n8n reader/writer, import, generator, and publish route code.
+- Real benchmark snapshots, model-weight evidence, release feeds, third-party provider imagery not required by this demo, and stale operational claims.
+
+## Data provenance
+
+This edition derives its software from application revision c848608. All fixture rows were invented for UI verification. The reserved example.invalid value is a non-routing source marker used only in schema validation. The browser makes no outbound requests and never presents the marker as an external benchmark.
