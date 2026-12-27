@@ -1,0 +1,20 @@
+{
+  "name": "model-signal-core",
+  "version": "0.1.0",
+  "description": "Compare benchmark observations with explicit scales, weights and freshness rules.",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "exports": "./index.js",
+  "bin": { "model-signal": "./cli.js" },
+  "files": ["index.js", "cli.js", "examples/"],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mastodonsharkgirl/model-signal-public.git",
+    "directory": "core"
+  },
+  "scripts": {
+    "test": "node --test",
+    "example": "node cli.js compare examples/synthetic.json"
+  }
+}

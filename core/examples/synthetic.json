@@ -1,0 +1,30 @@
+{
+  "asOf": "2026-03-01",
+  "maxAgeDays": 7,
+  "metrics": [
+    { "id": "accuracy", "unit": "%", "min": 0, "max": 100, "direction": "higher", "weight": 3 },
+    { "id": "latency", "unit": "ms", "min": 100, "max": 500, "direction": "lower", "weight": 1 }
+  ],
+  "models": [
+    {
+      "id": "cedar",
+      "observations": [
+        { "metric": "accuracy", "value": 80, "observedOn": "2026-02-22", "source": "https://example.invalid/cedar/quality" },
+        { "metric": "latency", "value": 200, "observedOn": "2026-02-27", "source": "https://example.invalid/cedar/speed" }
+      ]
+    },
+    {
+      "id": "birch",
+      "observations": [
+        { "metric": "accuracy", "value": 90, "observedOn": "2026-02-26", "source": "https://example.invalid/birch/quality" },
+        { "metric": "latency", "value": 400, "observedOn": "2026-02-28", "source": "https://example.invalid/birch/speed" }
+      ]
+    },
+    {
+      "id": "ash",
+      "observations": [
+        { "metric": "accuracy", "value": 99, "observedOn": "2026-02-21", "source": "https://example.invalid/ash/quality" }
+      ]
+    }
+  ]
+}

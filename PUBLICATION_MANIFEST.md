@@ -4,6 +4,7 @@ This source snapshot uses fictional data and an MIT licence. Third-party fonts r
 
 ## Included
 
+- Standalone Model Signal Core SDK, local JSON CLI, synthetic benchmark fixture, documentation and tests.
 - Static Astro/React interface and local fonts.
 - A synthetic snapshot and empty model library.
 - Pure validation and presentation code needed to render the demo.
@@ -18,4 +19,4 @@ This source snapshot uses fictional data and an MIT licence. Third-party fonts r
 
 ## Data provenance
 
-This edition derives its software from application revision c848608. All fixture rows were invented for UI verification. The reserved example.invalid value is a non-routing source marker used only in schema validation. The browser makes no outbound requests and never presents the marker as an external benchmark.
+The static demo derives its software from application revision c848608. All fixture rows were invented for UI or SDK verification. The reserved example.invalid value is a non-routing source marker used in local examples and validation. The browser makes no outbound requests and never presents the marker as an external benchmark.

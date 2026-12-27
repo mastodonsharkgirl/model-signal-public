@@ -17,6 +17,42 @@ jobs:
         with:
           node-version: 24
           package-manager-cache: false
+      - run: npm --prefix core test
+      - run: npm --prefix core run example
       - run: npm ci --no-audit --no-fund
       - run: npx --no-install playwright install --with-deps chromium
       - run: npm run qa
+      - name: Pack tested files and record checksum
+        run: |
+          mkdir -p "$RUNNER_TEMP/bundle"
+          cd core
+          npm pack --ignore-scripts --pack-destination "$RUNNER_TEMP/bundle"
+          cd "$RUNNER_TEMP/bundle"
+          sha256sum *.tgz > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: model-signal-core
+          path: ${{ runner.temp }}/bundle/
+          if-no-files-found: error
+          retention-days: 7
+
+  release:
+    needs: verify
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.head_commit.message == 'Release Model Signal Core v0.1.0 with an offline benchmark SDK and CLI'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: model-signal-core
+      - name: Publish verified archive on GitHub
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha256sum -c SHA256SUMS
+          gh release create core-v0.1.0 model-signal-core-*.tgz SHA256SUMS \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title 'Model Signal Core v0.1.0' \
+            --notes 'Compare dated metrics offline. The standalone SDK and CLI have no runtime dependencies. The web demo remains separate. Download the package and verify it with SHA256SUMS. For setup, tests and examples see https://github.com/mastodonsharkgirl/model-signal-public/tree/core-v0.1.0.'

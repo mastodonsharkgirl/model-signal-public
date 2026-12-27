@@ -1,5 +1,7 @@
 # Security policy
 
-This candidate is not a production service. Please do not submit credentials, private datasets, personal data, or production endpoints to this repository.
+Core reads local JSON and includes supplied source URLs and IDs in its output. Treat reports as untrusted input. Escape values before rendering, avoid following links automatically and keep secrets out of source URLs. Limit file size when wrapping the CLI. The static demo and synthetic examples contain no production credentials or live integrations.
 
-Before any public release, maintainers must independently scan the complete candidate tree and history, review dependencies, and establish a responsible disclosure contact. Until then, report potential issues privately to the repository owner through the hosting platform rather than opening an issue with sensitive details.
+Report potential vulnerabilities privately to the repository owner through GitHub's private vulnerability reporting option if available. If it is unavailable, request a private contact channel in a public issue without describing the vulnerability. Share the affected version, impact and a minimal synthetic reproduction privately. Never post credentials, personal data or private datasets.
+
+Before releases, maintainers should independently scan the complete candidate tree and history, review dependencies and confirm a working private disclosure channel.
