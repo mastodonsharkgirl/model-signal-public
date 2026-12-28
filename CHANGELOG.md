@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Added a seven-step example showing how the relative importance of accuracy and latency changes the ranking. A separate arithmetic check covers the crossover and missing evidence. The SDK scoring rules are unchanged.
+
 ## Model Signal Core 0.1.0
 
 - Added a standalone JavaScript SDK and CLI for validating benchmark snapshots and comparing weighted metrics on fixed scales.
