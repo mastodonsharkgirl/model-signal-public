@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Updated the web demo's SVG processing dependencies and added checks for the logo and chart styles. No runtime dependency was added to Core.
 - Added a single-file offline chart with a JSON download for every accuracy weight. The chart values come from Core. The browser test passes each downloaded file back through the CLI.
 - Added a seven-step example showing how the relative importance of accuracy and latency changes the ranking. A separate arithmetic check covers the crossover and missing evidence. The SDK scoring rules are unchanged.
 
