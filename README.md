@@ -26,6 +26,18 @@ The [example](core/examples/synthetic.json) gives accuracy three times the weigh
 
 Why does cedar lead? Its 200 ms latency earns 75 points on the declared 100–500 ms scale. Its score is `80 × 0.75 + 75 × 0.25 = 78.75`. Change the accuracy weight to 6 in a copy of the fixture and birch takes the lead. Choose bounds and weights that reflect your workload before comparing candidates.
 
+## When does the winner change?
+
+Run `node core/examples/weight-sweep.js` to replay seven choices on the same observations. The first number is the weight of accuracy. Latency stays at one.
+
+| Accuracy to latency | Cedar | Birch | Leader |
+| --- | ---: | ---: | --- |
+| 3 to 1 | 78.75 | 73.75 | Cedar |
+| 5 to 1 | 79.17 | 79.17 | Tie |
+| 6 to 1 | 79.29 | 80.71 | Birch |
+
+Cedar gains 50 normalized points on speed. Birch gains 10 on accuracy. At five times the weight, the gains cancel. Ash remains excluded at every step because changing a preference cannot supply missing evidence. The example marks differences below 0.0000000001 points as ties to absorb floating-point noise. The SDK still uses exact scores.
+
 ## Use the SDK
 
 ```js
