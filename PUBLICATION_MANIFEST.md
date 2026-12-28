@@ -5,6 +5,7 @@ This source snapshot uses fictional data and an MIT licence. Third-party fonts r
 ## Included
 
 - Standalone Model Signal Core SDK, local JSON CLI, synthetic benchmark fixture, documentation and tests.
+- A self-contained HTML example with seven fixture results, a local script to refresh them and a test comparing each browser download with the CLI.
 - Static Astro/React interface and local fonts.
 - A synthetic snapshot and empty model library.
 - Pure validation and presentation code needed to render the demo.
