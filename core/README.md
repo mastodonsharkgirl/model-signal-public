@@ -28,6 +28,8 @@ console.log(compare(snapshot).ranked[0].score) // 75
 
 ## Reproduce a ranking change
 
+Open [weight-lab.html](examples/weight-lab.html) locally for a self-contained, interactive chart of all seven results. Choose a weight and download its input JSON to rerun with the CLI. This example uses fixed fictional observations and stores nothing in the browser. After changing the fixture or SDK, run `node examples/refresh-lab.js` to refresh the chart values, review the explanations and run `npm test`.
+
 Run `node examples/weight-sweep.js` here. At an accuracy weight of three, Cedar leads. At five, the normalized advantage of 50 points on latency cancels a 10-point accuracy gap. At six, Birch leads. The example reads the same fictional observations for every comparison. See the [worked table](../README.md#when-does-the-winner-change) and [independent arithmetic check](test/weight-sweep.test.js).
 
 ## Input contract

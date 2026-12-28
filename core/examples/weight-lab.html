@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Accuracy vs. latency · Model Signal Core</title>
+<style>
+:root { color-scheme:light; --ink:#282442; --muted:#5f5b78; --paper:#fff; --line:#ddd9ef;
+  --accent:#55489e; --cedar:#5644ad; --birch:#067261; --tint:#f1effc; --wash:#f8f8ff;
+  font:16px/1.5 'Inter','Segoe UI',system-ui,sans-serif; color:var(--ink); background:var(--wash) }
+* { box-sizing:border-box }
+body,h1,h2,p,figure,fieldset { margin:0 }
+body { background:radial-gradient(ellipse at top left,#ded9f8aa,transparent 67%); min-height:100vh }
+header { background:var(--paper); border-bottom:1px solid var(--line) }
+header div,main { width:min(1100px,92%); margin:auto }
+header div,.legend,footer,.brand,.tools { display:flex; align-items:center; gap:12px; flex-wrap:wrap }
+header div { min-height:68px; justify-content:space-between; padding:12px 0; gap:4px 24px }
+.brand { font-size:1.45rem; font-weight:700; letter-spacing:-.06em; gap:.32em }
+.brand span span { font-weight:450 }
+.brand svg { width:1.5em; height:1.5em }
+small,.muted,figcaption,footer { color:var(--muted) }
+main { padding:clamp(26px,4.2vw,56px) 0 42px }
+h1,h2 { line-height:1.14; text-wrap:balance; letter-spacing:-.045em }
+h1 { font-size:clamp(2.05rem,4.1vw,3.7rem); margin-bottom:12px }
+h2 { font-size:clamp(1.56rem,2.8vw,2.27rem); margin-bottom:12px }
+.lead { font-size:1.1rem; color:var(--muted); max-width:65ch; text-wrap:pretty }
+article { display:grid; grid-template-columns:42% 58%; margin:30px 0 22px; background:var(--paper);
+  border:1px solid var(--line); border-radius:18px; box-shadow:0 8px 24px #312a5509; overflow:hidden }
+.panel,figure { padding:clamp(22px,2.7vw,36px); min-width:0 }
+.panel { display:flex; flex-direction:column; justify-content:center; gap:26px }
+figure { border-left:1px solid var(--line); background:linear-gradient(155deg,var(--paper),var(--wash)) }
+fieldset { padding:0; border:none; min-width:0 }
+legend { padding:0; font-weight:650 }
+.choices { display:flex; flex-wrap:wrap; gap:5px; margin:12px 0 9px }
+.choices label { position:relative; flex:1 0 35px; min-width:0 }
+input { position:absolute; inset:0; opacity:0; width:100%; height:100%; margin:0; cursor:pointer }
+input+span { display:grid; place-items:center; min-height:46px; border:1px solid #918aad; color:var(--ink);
+  border-radius:7px; font-weight:620; background:linear-gradient(var(--paper),var(--tint)); box-shadow:0 2px 0 var(--line) }
+input:hover+span { background:var(--tint); border-color:var(--ink) }
+input:checked+span,.download { background:linear-gradient(#534887,#312a55); color:white; border:1px solid #312a55; box-shadow:0 2px 0 #1d1937 }
+:focus-visible,input:focus-visible+span { outline:3px solid var(--accent); outline-offset:3px }
+input:focus-visible { outline:none }
+#summary { color:var(--muted); min-height:3em }
+.tools { gap:10px 18px }
+button,.download,summary { cursor:pointer; min-height:44px; font:inherit; font-weight:620; font-size:.94rem }
+button { color:var(--accent); border:0; background:none; padding:6px 0; text-decoration:underline; text-underline-offset:4px }
+.download { display:inline-flex; align-items:center; gap:10px; border-radius:8px; text-decoration:none; padding:11px 15px }
+.download:hover { background:#403467 }
+.legend { justify-content:space-between; font-weight:650; font-variant-numeric:tabular-nums; font-size:1.06rem }
+.legend span { display:flex; align-items:center; gap:8px }
+.legend span::before { content:''; width:.68em; height:.68em; display:inline-block; background:currentColor }
+.legend span:first-child::before { border-radius:50% }
+.cedar { color:var(--cedar) } .birch { color:var(--birch) }
+.legend b { color:var(--ink); font-size:1.15em }
+#plot { display:block; width:100%; margin:12px 0 0; font:17px 'Segoe UI',system-ui,sans-serif; fill:var(--muted) }
+figcaption { text-align:center; font-size:.92rem }
+.explain { display:grid; gap:24px; grid-template-columns:1fr 1fr; margin:29px 0 22px }
+.explain p { color:var(--muted); margin-top:5px }
+details { padding:5px 0; border-block:1px solid var(--line) }
+summary { padding:11px 0 }
+details p { margin:0 0 12px; max-width:82ch }
+code { background:var(--tint); padding:3px 6px; border-radius:4px; overflow-wrap:anywhere }
+footer { margin-top:18px; font-size:.86rem; justify-content:space-between }
+[hidden] { display:none }
+@media(max-width:920px) {
+ article { grid-template-columns:1fr } figure { border-left:none; border-top:1px solid var(--line) }
+ .panel { gap:18px } #summary { min-height:0 } #plot { max-width:570px; margin-inline:auto }
+ .choices { max-width:430px } .explain { grid-template-columns:1fr; gap:18px }
+}
+@media(max-width:500px) {
+ .panel,figure { padding:19px 14px } .choices { gap:3px } .choices label { flex-basis:30px }
+ .legend { font-size:.89rem; gap:6px } .legend span { gap:5px } #plot { font-size:21px }
+ main { padding-top:22px } article { margin-top:19px }
+}
+@media(prefers-color-scheme:dark) {
+ :root { color-scheme:dark; --ink:#f3f0ff; --muted:#c4bddb; --paper:#211e31; --line:#494260;
+  --accent:#c7b3ff; --cedar:#bfb4ff; --birch:#60d8bc; --tint:#312b49; --wash:#171523 }
+ body { background:radial-gradient(ellipse at top left,#332b52,transparent 70%) }
+ input:checked+span,.download { background:#ddd7ff; color:#211e31; border-color:#ddd7ff }
+ .download:hover { background:#f3f0ff }
+}
+@media(forced-colors:active) { input:checked+span { outline:3px solid Highlight; outline-offset:-4px } }
+</style>
+</head>
+<body>
+<header><div>
+  <span class="brand"><svg viewBox="0 0 40 40" aria-hidden="true">
+    <path d="M3 32V8l17 13L37 8v24H27V25l-7 6-7-6v7z" fill="currentColor"/>
+    <path d="m3 8 17 13L37 8 20 3z" fill="var(--accent)"/>
+    <path d="m20 21 17-13v11L20 31z" fill="#9d8de0" opacity=".78"/>
+  </svg><span>model<span>signal</span></span></span>
+  <small>Core &nbsp; / &nbsp; Synthetic example</small>
+</div></header>
+<main>
+  <h1>When does the winner change?</h1>
+  <p class="lead">Cedar answers in half the time. Birch gets ten more answers right per hundred. How much should accuracy count?</p>
+  <noscript>Enable JavaScript to explore the seven scores. With a weight of 3, Cedar leads. At 5 they tie. At 6 Birch leads.</noscript>
+  <article id="lab" hidden>
+    <div class="panel">
+      <fieldset aria-describedby="ratio">
+        <legend>Accuracy weight</legend>
+        <div class="choices" id="weights"></div>
+        <p class="muted" id="ratio"></p>
+      </fieldset>
+      <div role="status" aria-atomic="true">
+        <h2 id="leader"></h2>
+        <p id="summary"></p>
+      </div>
+      <div class="tools">
+        <a class="download" id="download"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 2v11m-5-5 5 5 5-5M3 14v3h14v-3"/></svg>Download input JSON</a>
+        <button id="reset" type="button">Reset to 3</button>
+      </div>
+    </div>
+    <figure>
+      <div class="legend"><span class="cedar">Cedar <b id="cedar"></b></span><span class="birch">Birch <b id="birch"></b></span></div>
+      <svg id="plot" role="img" aria-labelledby="plot-title" viewBox="0 0 530 286">
+        <title id="plot-title">Weighted scores at seven accuracy weights. Cedar leads through four. They tie at five and Birch leads from six.</title>
+        <g id="grid"></g>
+        <g id="curves"></g>
+      </svg>
+      <figcaption>Score out of 100 by accuracy weight</figcaption>
+    </figure>
+  </article>
+  <div class="explain">
+    <section><strong>Why they tie at 5</strong>
+      <p>Cedar takes 200 ms and Birch takes 400 ms. On the 100–500 ms scale that gives Cedar a 50-point edge. Birch’s 90% accuracy beats Cedar’s 80% by 10 points. Five times ten cancels fifty.</p>
+    </section>
+    <section><strong>Why Ash stays out</strong>
+      <p>Ash scored 99% eight days ago. The cutoff is seven days, and its latency is missing. Changing the weight cannot fix either gap.</p>
+    </section>
+  </div>
+  <details>
+    <summary>Check the calculation and rerun it locally</summary>
+    <p>Each score is the sum of weighted accuracy and speed divided by the total weight. The faster time earns more points. These are fictional measurements as of 1 March 2026.</p>
+    <p id="formula"></p>
+    <p>Save the JSON in the repository root. With Node.js 20 or later, run <code id="command">node core/cli.js compare input.json</code></p>
+    <p>The chart uses seven comparisons from Model Signal Core. Lead margins use the full scores before rounding to two decimals. This can differ by 0.01 from subtracting the displayed scores. Differences below 0.0000000001 count as ties in this example.</p>
+  </details>
+  <footer><span>Works offline · No data leaves your browser</span><span>Model Signal Core · MIT</span></footer>
+</main>
+<script id="samples" type="application/json">{"fixture":{"asOf":"2026-03-01","maxAgeDays":7,"metrics":[{"id":"accuracy","unit":"%","min":0,"max":100,"direction":"higher","weight":3},{"id":"latency","unit":"ms","min":100,"max":500,"direction":"lower","weight":1}],"models":[{"id":"cedar","observations":[{"metric":"accuracy","value":80,"observedOn":"2026-02-22","source":"https://example.invalid/cedar/quality"},{"metric":"latency","value":200,"observedOn":"2026-02-27","source":"https://example.invalid/cedar/speed"}]},{"id":"birch","observations":[{"metric":"accuracy","value":90,"observedOn":"2026-02-26","source":"https://example.invalid/birch/quality"},{"metric":"latency","value":400,"observedOn":"2026-02-28","source":"https://example.invalid/birch/speed"}]},{"id":"ash","observations":[{"metric":"accuracy","value":99,"observedOn":"2026-02-21","source":"https://example.invalid/ash/quality"}]}]},"points":[[77.5,57.5],[78.33333333333333,68.33333333333333],[78.75,73.75],[79,77],[79.16666666666667,79.16666666666667],[79.28571428571428,80.71428571428571],[79.375,81.875]]}</script>
+<script>
+const byId = id => document.getElementById(id)
+const { fixture, points } = JSON.parse(byId('samples').textContent)
+const X = index => 56 + index * 74
+const Y = score => 235 - (score - 55) * 7
+function shape(group, tag, attrs, value) {
+  const el = document.createElementNS('http://www.w3.org/2000/svg', tag)
+  for (const [name, item] of Object.entries(attrs)) el.setAttribute(name, item)
+  if (value !== undefined) el.textContent = value
+  byId(group).append(el)
+}
+for (const mark of [55, 65, 75, 85]) {
+  shape('grid', 'line', { x1: X(0), x2: X(6), y1: Y(mark), y2: Y(mark), stroke: 'var(--line)' })
+  shape('grid', 'text', { x: 4, y: Y(mark) + 6 }, mark)
+}
+const inputs = points.map((_, index) => {
+  const weight = index + 1
+  const label = document.createElement('label')
+  const input = document.createElement('input')
+  input.type = 'radio'
+  input.name = 'weight'
+  input.value = weight
+  input.addEventListener('change', () => select(weight))
+  input.addEventListener('keydown', event => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
+    if (event.key !== 'Home' && event.key !== 'End') return
+    event.preventDefault()
+    const target = event.key === 'Home' ? inputs[0] : inputs.at(-1)
+    target.focus()
+    target.click()
+  })
+  const number = document.createElement('span')
+  number.textContent = weight
+  label.append(input, number)
+  byId('weights').append(label)
+  shape('grid', 'text', { x: X(index), y: 270, 'text-anchor': 'middle' }, weight)
+  return input
+})
+
+function select(weight) {
+  inputs[weight - 1].checked = true
+  const [cedar, birch] = points[weight - 1]
+  const tie = Math.abs(cedar - birch) < 1e-10
+  const leader = cedar > birch ? 'Cedar' : 'Birch'
+  byId('leader').textContent = tie ? 'A tie at ' + cedar.toFixed(2) : leader + ' leads by ' + Math.abs(cedar - birch).toFixed(2)
+  byId('ratio').textContent = 'Accuracy ' + weight + '  /  Latency 1'
+  byId('cedar').textContent = cedar.toFixed(2)
+  byId('birch').textContent = birch.toFixed(2)
+  byId('summary').textContent = tie ? 'The speed and accuracy advantages cancel out. Try 6 to give Birch the lead.' :
+    weight < 5 ? 'Cedar’s speed still outweighs Birch’s accuracy. Try 5 to find the tie.' :
+    'Birch’s accuracy now outweighs Cedar’s speed. Return to 3 to reverse the result.'
+  byId('curves').replaceChildren()
+  const x = X(weight - 1)
+  shape('curves', 'line', { x1:x, x2:x, y1:12, y2:242, stroke:'var(--muted)', 'stroke-dasharray':'4 5', 'stroke-width':1.5 })
+  for (const series of [0, 1]) {
+    const color = series ? 'var(--birch)' : 'var(--cedar)'
+    const line = points.map((pair, i) => X(i) + ',' + Y(pair[series])).join(' ')
+    shape('curves', 'polyline', { points:line, fill:'none', stroke:color, 'stroke-width':3.6, 'stroke-linejoin':'round' })
+    points.forEach((pair, i) => {
+      const gap = Math.abs(Y(pair[0]) - Y(pair[1]))
+      const size = i === weight - 1 ? (tie ? 8.5 : Math.min(8.5, gap / 2 - 0.5)) : 4.3
+      const y = Y(pair[series])
+      const coords = series ? { x:X(i)-size, y:y-size, width:size*2, height:size*2 } : { cx:X(i), cy:y, r:size }
+      shape('curves', series ? 'rect' : 'circle', { ...coords, fill:color, stroke:'var(--paper)', 'stroke-width':2 })
+    })
+  }
+  if (tie) shape('curves','circle',{ cx:x, cy:Y(cedar), r:4.5, fill:'var(--cedar)', stroke:'var(--paper)', 'stroke-width':1.5 })
+  const input = structuredClone(fixture)
+  input.metrics.find(m => m.id === 'accuracy').weight = weight
+  const file = 'weights-' + weight + '.json'
+  const link = byId('download')
+  link.download = file
+  link.href = 'data:application/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(input, null, 2) + '\n')
+  byId('formula').textContent = 'Cedar = (80 × ' + weight + ' + 75) ÷ ' + (weight+1) + ' = ' + cedar.toFixed(2) +
+    '. Birch = (90 × ' + weight + ' + 25) ÷ ' + (weight+1) + ' = ' + birch.toFixed(2) + '.'
+  byId('command').textContent = 'node core/cli.js compare ' + file
+}
+byId('reset').addEventListener('click', () => select(3))
+select(3)
+byId('lab').hidden = false
+</script>
+</body>
+</html>

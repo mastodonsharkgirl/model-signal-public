@@ -8,6 +8,8 @@ The repository also contains a [static comparison demo](#web-demo). Both example
 
 ## Try it in a minute
 
+[Download the interactive example](https://github.com/mastodonsharkgirl/model-signal-public/raw/refs/heads/main/core/examples/weight-lab.html) and open the saved HTML file in a browser. The entire example works offline. Choose **5** to see a tie, then **6** to put Birch ahead. **Download input JSON** saves the exact observations and weights behind the selected point. [View the source](core/examples/weight-lab.html).
+
 With Node.js 20 or newer, run these commands from the repository root. Core has zero package dependencies and needs no installation.
 
 ```sh
@@ -27,6 +29,8 @@ The [example](core/examples/synthetic.json) gives accuracy three times the weigh
 Why does cedar lead? Its 200 ms latency earns 75 points on the declared 100–500 ms scale. Its score is `80 × 0.75 + 75 × 0.25 = 78.75`. Change the accuracy weight to 6 in a copy of the fixture and birch takes the lead. Choose bounds and weights that reflect your workload before comparing candidates.
 
 ## When does the winner change?
+
+To check the interactive example against the CLI, save the input for weight 6 in the repository root and run `node core/cli.js compare weights-6.json`. The rounded scores are 79.29 for Cedar and 80.71 for Birch. The lead is 1.43 points using full precision.
 
 Run `node core/examples/weight-sweep.js` to replay seven choices on the same observations. The first number is the weight of accuracy. Latency stays at one.
 
