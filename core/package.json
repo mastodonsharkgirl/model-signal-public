@@ -7,7 +7,7 @@
   "engines": { "node": ">=20" },
   "exports": "./index.js",
   "bin": { "model-signal": "./cli.js" },
-  "files": ["index.js", "cli.js", "examples/"],
+  "files": ["index.js", "cli.js", "explain.js", "examples/"],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/mastodonsharkgirl/model-signal-public.git",
