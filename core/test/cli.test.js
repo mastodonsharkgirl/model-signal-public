@@ -13,6 +13,23 @@ test('compare emits a JSON report for a local file', () => {
   assert.equal(result.stderr, '')
 })
 
+test('explain gives the same plain text from a file and a pipe', () => {
+  const result = run(['explain', fixture])
+  assert.equal(result.status, 0)
+  assert.equal(result.stderr, '')
+  assert.match(result.stdout, /cedar leads birch by 5 points/)
+  const piped = run(['explain', '-'], readFileSync(new URL(fixture, cwd)))
+  assert.equal(piped.status, 0)
+  assert.equal(piped.stdout, result.stdout)
+})
+
+test('explain rejects bad snapshots without printing a partial recommendation', () => {
+  const result = run(['explain', '-'], '{}')
+  assert.equal(result.status, 1)
+  assert.equal(result.stdout, '')
+  assert.match(result.stderr, /asOf/)
+})
+
 test('validate accepts piped JSON', () => {
   const result = run(['validate', '-'], readFileSync(new URL(fixture, cwd)))
   assert.equal(result.status, 0)

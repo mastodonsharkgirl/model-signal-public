@@ -14,9 +14,12 @@ With Node.js 20 or newer, run these commands from the repository root. Core has 
 
 ```sh
 node core/cli.js validate core/examples/synthetic.json
+node core/cli.js explain core/examples/synthetic.json
 node core/cli.js compare core/examples/synthetic.json
 npm --prefix core test
 ```
+
+Use `explain` to read the decision in plain text and `compare` to inspect the underlying JSON. Both commands accept your own snapshot or a file downloaded from the interactive example.
 
 The [example](core/examples/synthetic.json) gives accuracy three times the weight of latency. The date is fixed at March 1, 2026, and observations up to seven days old qualify.
 

@@ -57,11 +57,22 @@ Supply a JSON object with exactly the fields shown above. Every field is require
 
 The score expresses the supplied trade-offs. It does not estimate uncertainty or establish that different evaluation procedures are comparable.
 
+## Explain a decision
+
+Run `node cli.js explain examples/synthetic.json`. Cedar gains 12.5 weighted points from latency and loses 7.5 on accuracy. Its net advantage is 5 points. Ash needs a fresh accuracy observation and a latency measurement to qualify.
+
+The report lists every eligible score, compares the first two entries in ranking order and names every exact co-leader. A single eligible model gets no head-to-head claim. A snapshot with no eligible models still gets an evidence checklist. Inspect `compare` for the original units and source URLs.
+
+Scores display to two decimals unless that would hide a difference anywhere in the list. In that case the full JavaScript scores appear. The margin and individual contributions are rounded independently to six significant digits after subtraction. A small difference alone says nothing about statistical significance.
+
+With exactly two eligible models and two metrics that favor different models, the report estimates the weight ratio where the ranking changes. Divide the second metric's normalized advantage by the first metric's normalized advantage, using absolute values. For this example, 50 divided by 10 gives 5. This ratio is independent of the current weights. A zero or nonfinite ratio is omitted. Check close calls with the original measurements and `compare`.
+
 ## Command line
 
 ```sh
 node cli.js validate examples/synthetic.json
+node cli.js explain examples/synthetic.json
 node cli.js compare - < examples/synthetic.json
 ```
 
-Both commands accept a file or `-` for stdin. Success writes JSON to stdout and exits 0. Validation returns `{"valid":true}`. Failures write a diagnostic to stderr and exit 1 for file, JSON or validation errors, or 2 for incorrect usage. The CLI reads the whole input into memory. Bound input size in any service that wraps it.
+All three commands accept a file or `-` for stdin. Success exits 0. The `explain` command writes plain text to stdout. The other commands write JSON. Validation returns `{"valid":true}`. Failures write a diagnostic to stderr and exit 1 for file, JSON or validation errors, or 2 for incorrect usage. The CLI reads the whole input into memory. Bound input size in any service that wraps it.
