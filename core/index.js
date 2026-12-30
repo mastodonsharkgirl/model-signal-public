@@ -61,21 +61,29 @@ function validSource(source) {
   }
 }
 
-/** Validate a snapshot or throw TypeError with the failing field path. */
-export function validate(input) {
+const byId = (a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0
+
+function prepare(input) {
   record(input, 'snapshot', ['asOf', 'maxAgeDays', 'metrics', 'models'])
   const cutoff = day(input.asOf, 'asOf')
   requireField(Number.isSafeInteger(input.maxAgeDays) && input.maxAgeDays >= 0, 'maxAgeDays', 'expected nonnegative integer')
   list(input.metrics, 'metrics')
   const metrics = new Map()
-  let total = 0
   for (const [i, metric] of input.metrics.entries()) {
     const path = 'metrics[' + i + ']'
     checkMetric(metric, path)
     requireField(!metrics.has(metric.id), path + '.id', 'duplicate metric')
     metrics.set(metric.id, metric)
+  }
+
+  // The divisor must be the very same sum that passed the overflow check.
+  const ordered = [...metrics.values()].sort(byId)
+  let total = 0
+  for (const metric of ordered) {
     total += metric.weight
-    requireField(Number.isFinite(total), path + '.weight', 'weight sum overflow')
+    if (!Number.isFinite(total)) {
+      throw new TypeError('metrics[' + input.metrics.indexOf(metric) + '].weight: weight sum overflow')
+    }
   }
 
   list(input.models, 'models')
@@ -99,19 +107,22 @@ export function validate(input) {
       requireField(day(row.observedOn, field + '.observedOn') <= cutoff, field + '.observedOn', 'after asOf')
     }
   }
+  return { ordered, total }
+}
+
+/** Validate a snapshot or throw TypeError with the failing field path. */
+export function validate(input) {
+  prepare(input)
   return true
 }
 
-const byId = (a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0
-
 /** Rank only models with a fresh observation for every requested metric. */
 export function compare(input) {
-  validate(input)
+  const { ordered, total } = prepare(input)
   const { asOf, maxAgeDays } = input
   const cutoff = day(asOf, 'asOf')
-  const metrics = [...input.metrics].sort(byId).map(({ id, unit, min, max, direction, weight }) =>
+  const metrics = ordered.map(({ id, unit, min, max, direction, weight }) =>
     ({ id, unit, min, max, direction, weight }))
-  const total = metrics.reduce((sum, m) => sum + m.weight, 0)
   const ranked = []
   const excluded = []
   for (const { id, observations } of input.models) {
