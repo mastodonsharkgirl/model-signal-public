@@ -33,6 +33,17 @@ function decision(ranked) {
   return `${first.id} leads ${second.id} by ${points(first.score - second.score)}.`
 }
 
+// An observation still qualifies on the limit itself. The oldest one expires first.
+function nextRefresh(model, asOf, maxAgeDays) {
+  const oldest = model.details.reduce((a, b) => a.ageDays >= b.ageDays ? a : b)
+  const remaining = maxAgeDays - oldest.ageDays + 1
+  const day = Date.parse(asOf) + remaining * 86400000
+  if (day > Date.parse('9999-12-31')) return model.id + ' — beyond the supported calendar'
+  const date = new Date(day).toISOString().slice(0, 10)
+  const expiring = model.details.filter(row => row.ageDays === oldest.ageDays)
+  return model.id + ' — ' + date + ' (' + expiring.map(row => row.metric).join(', ') + ')'
+}
+
 /** Present the existing comparison as text without printing source URLs or free-form units. */
 export function explain(snapshot) {
   const { asOf, maxAgeDays, metrics, ranked, excluded } = compare(snapshot)
@@ -57,6 +68,10 @@ export function explain(snapshot) {
       lines.push(`  ${metric.id} (weight ${metric.weight}) ${delta > 0 ? '+' : ''}${points(delta)}`)
     }
     lines.push(...crossover(metrics, ranked))
+  }
+  if (ranked.length) {
+    lines.push('', 'First day each score expires if evidence stays unchanged')
+    for (const model of ranked) lines.push('  ' + nextRefresh(model, asOf, maxAgeDays))
   }
   if (excluded.length) {
     lines.push('', 'Excluded from scoring')

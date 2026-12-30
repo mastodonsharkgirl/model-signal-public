@@ -39,7 +39,7 @@ Supply a JSON object with exactly the fields shown above. Every field is require
 | Field | Contract |
 | --- | --- |
 | asOf, observedOn | Valid UTC calendar dates in YYYY-MM-DD format. Future observations relative to asOf are invalid. |
-| maxAgeDays | Nonnegative safe integer. Zero requires same-day evidence. |
+| maxAgeDays | Nonnegative safe integer. Zero requires same-day evidence. An observation qualifies through the last allowed day and first expires on the following UTC date. |
 | metrics, models | Nonempty arrays. IDs must be unique within each array, case sensitive, and match `[A-Za-z0-9][A-Za-z0-9._-]*`. |
 | min, max, unit | Finite increasing numbers with finite span and a nonblank unit label. Convert all measurements to this unit before input. |
 | direction, weight | `higher` or `lower` and a positive finite number. The weight sum must stay finite when added in metric ID order. If it overflows, rescale all weights by the same factor. |
@@ -62,6 +62,8 @@ The score expresses the supplied trade-offs. It does not estimate uncertainty or
 Run `node cli.js explain examples/synthetic.json`. Cedar gains 12.5 weighted points from latency and loses 7.5 on accuracy. Its net advantage is 5 points. Ash needs a fresh accuracy observation and a latency measurement to qualify.
 
 The report lists every eligible score, compares the first two entries in ranking order and names every exact co-leader. A single eligible model gets no head-to-head claim. A snapshot with no eligible models still gets an evidence checklist. Inspect `compare` for the original units and source URLs.
+
+For every qualifying model, `explain` also lists the first day its score would expire if its measurements stayed unchanged. The oldest observation sets that date, and every metric sharing that date is named. Add `maxAgeDays + 1` calendar days to the observation date. With seven allowed days, Cedar's February 22 accuracy first expires on March 2. Dates beyond December 31, 9999 are marked as beyond the supported calendar. This forecast uses only the snapshot and does not change the ranking.
 
 Scores display to two decimals unless that would hide a difference anywhere in the list. In that case the full JavaScript scores appear. The margin and individual contributions are rounded independently to six significant digits after subtraction. A small difference alone says nothing about statistical significance.
 
