@@ -42,7 +42,7 @@ Supply a JSON object with exactly the fields shown above. Every field is require
 | maxAgeDays | Nonnegative safe integer. Zero requires same-day evidence. |
 | metrics, models | Nonempty arrays. IDs must be unique within each array, case sensitive, and match `[A-Za-z0-9][A-Za-z0-9._-]*`. |
 | min, max, unit | Finite increasing numbers with finite span and a nonblank unit label. Convert all measurements to this unit before input. |
-| direction, weight | `higher` or `lower` and a positive finite number. Keep the weight sum finite. |
+| direction, weight | `higher` or `lower` and a positive finite number. The weight sum must stay finite when added in metric ID order. If it overflows, rescale all weights by the same factor. |
 | observations | Array with at most one observation per configured metric per model. An empty array is valid. |
 | metric, value | An existing metric ID and a finite number in the inclusive declared range. |
 | source | HTTPS URL without credentials. This is a reference supplied by the caller. Core never verifies the contents. |

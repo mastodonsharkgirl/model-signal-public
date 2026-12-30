@@ -1,9 +1,32 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { compare } from 'model-signal-core'
+import { compare, validate } from 'model-signal-core'
 
 const sample = () => JSON.parse(readFileSync(new URL('../examples/synthetic.json', import.meta.url), 'utf8'))
+
+test('validation and scoring reject an overflowing divisor in every input order', () => {
+  const input = sample()
+  const template = input.metrics[0]
+  const small = { ...template, id: 'a', weight: 7e291 }
+  const medium = { ...small, id: 'b' }
+  const large = { ...small, id: 'z', weight: Number.MAX_VALUE }
+  const observation = input.models[0].observations[0]
+  input.models = [{
+    id: 'perfect',
+    observations: ['a', 'b', 'z'].map(metric => ({ ...observation, metric, value: 100 }))
+  }]
+  // Each small addend rounds away individually, but the pair overflows with z.
+  for (const metrics of [[large, small, medium], [small, medium, large], [medium, large, small]]) {
+    for (const run of [validate, compare]) {
+      assert.throws(() => run({ ...input, metrics }), /metrics\[\d+\]\.weight: weight sum overflow/)
+    }
+  }
+  const finite = [{ ...large, weight: Number.MAX_VALUE / 2 }, small, medium]
+  const normal = compare({ ...input, metrics: finite })
+  assert.ok(Math.abs(normal.ranked[0].score - 100) < 1e-10)
+  assert.deepEqual(compare({ ...input, metrics: [...finite].reverse() }), normal)
+})
 
 test('the ranking keeps an advantage hidden by two-decimal display rounding', () => {
   const input = sample()
