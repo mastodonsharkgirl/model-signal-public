@@ -36,8 +36,10 @@ function checkMetric(metric, path) {
   requireField(Number.isFinite(weight) && weight > 0, path + '.weight', 'expected positive finite weight')
 }
 
-function checkValue(value, { min, max }, path) {
-  requireField(Number.isFinite(value) && value >= min && value <= max, path, 'outside declared scale or nonnumeric')
+function checkValue(value, { id, min, max }, path, modelId) {
+  const context = (modelId ? modelId + ' / ' : '') + id
+  requireField(Number.isFinite(value) && value >= min && value <= max, path,
+    'outside declared scale or nonnumeric for ' + context + '. Enter a number from ' + min + ' to ' + max + ' inclusive.')
 }
 
 function scale(value, { min, max, direction }) {
@@ -100,11 +102,13 @@ function prepare(input) {
       const field = path + '.observations[' + j + ']'
       record(row, field, ['metric', 'value', 'source', 'observedOn'])
       requireField(metrics.has(row.metric), field + '.metric', 'unknown metric')
-      requireField(!seen.has(row.metric), field + '.metric', 'duplicate observation')
+      requireField(!seen.has(row.metric), field + '.metric',
+        'duplicate observation for ' + model.id + ' / ' + row.metric + '. Keep one measurement for this pair.')
       seen.add(row.metric)
-      checkValue(row.value, metrics.get(row.metric), field + '.value')
+      checkValue(row.value, metrics.get(row.metric), field + '.value', model.id)
       requireField(validSource(row.source), field + '.source', 'expected HTTPS URL without credentials')
-      requireField(day(row.observedOn, field + '.observedOn') <= cutoff, field + '.observedOn', 'after asOf')
+      requireField(day(row.observedOn, field + '.observedOn') <= cutoff, field + '.observedOn',
+        'after asOf for ' + model.id + ' / ' + row.metric + '. Use evidence dated ' + input.asOf + ' or earlier.')
     }
   }
   return { ordered, total }
