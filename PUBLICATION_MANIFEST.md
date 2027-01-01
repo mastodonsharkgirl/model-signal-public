@@ -6,6 +6,7 @@ This source snapshot uses fictional data and an MIT licence. Third-party fonts r
 
 - Standalone Model Signal Core SDK, local JSON CLI, synthetic benchmark fixture, documentation and tests.
 - An optional offline request budget example and tests using fictional amounts. It accepts user-supplied costs and includes no pricing feed or billing integration.
+- An optional offline token cost example, worked guide and tests. It estimates a marginal cost from user-supplied token counts and two per-million rates for the budget example. No provider prices, network calls, account data or changes to scoring are included.
 - A self-contained HTML example with seven fixture results, a local script to refresh them and a test comparing each browser download with the CLI.
 - Static Astro/React interface and local fonts.
 - A synthetic snapshot and empty model library.
