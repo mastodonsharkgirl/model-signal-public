@@ -9,6 +9,9 @@
 - Added a seven-step example showing how the relative importance of accuracy and latency changes the ranking. A separate arithmetic check covers the crossover and missing evidence. The SDK scoring rules are unchanged.
 - Fixed an edge case where extreme weights could pass validation in one input order and turn every score into zero. Validation and ranking now share one weight total in metric ID order.
 
+- Added an optional offline request-capacity example for user-supplied monthly limits and per-request prices, with tests for missing, zero and extreme values.
+- Fixed request capacity rounding up across a small budget shortfall. The example divides the supplied decimal amounts in integer units.
+
 ## Model Signal Core 0.1.0
 
 - Added a standalone JavaScript SDK and CLI for validating benchmark snapshots and comparing weighted metrics on fixed scales.
