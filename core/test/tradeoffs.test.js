@@ -28,3 +28,22 @@ test('a lower latency is better, equal observations are not strict gains', () =>
   input.models.reverse()
   assert.deepEqual(tradeoffs(input).find(item => item.id === 'elm'), expected)
 })
+
+test('a latency disadvantage survives a tie after normalization', () => {
+  const input = sample()
+  // Subtraction from 500 rounds both latency numerators to 400.
+  input.models[0].observations[1].value = 100
+  input.models[1].observations[1].value = 100.00000000000001
+  assert.ok(tradeoffs(input).every(item => item.alternative === null))
+  input.models[1].observations[0].value = 80
+  assert.deepEqual(tradeoffs(input).find(item => item.id === 'birch'),
+    { id: 'birch', alternative: 'cedar', better: ['latency'] })
+})
+
+test('a higher-is-better advantage survives normalization at a large offset', () => {
+  const input = sample()
+  input.metrics[0].min = -1e20
+  input.models[0].observations[1].value = 400
+  assert.deepEqual(tradeoffs(input).find(item => item.id === 'cedar'),
+    { id: 'cedar', alternative: 'birch', better: ['accuracy'] })
+})

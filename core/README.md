@@ -69,6 +69,10 @@ Scores display to two decimals unless that would hide a difference anywhere in t
 
 With exactly two eligible models and two metrics that favor different models, the report estimates the weight ratio where the ranking changes. Divide the second metric's normalized advantage by the first metric's normalized advantage, using absolute values. For this example, 50 divided by 10 gives 5. This ratio is independent of the current weights. A zero or nonfinite ratio is omitted. Check close calls with the original measurements and `compare`.
 
+## Check tradeoffs
+
+Call `tradeoffs(snapshot)` from `examples/tradeoffs.js` to find an eligible alternative that matches or beats each model on every metric and improves at least one. This check uses the original measurements and each metric's direction. For example, a slower model with higher accuracy offers a tradeoff even when both latency scores round to 100. A null alternative means no eligible model strictly dominates this one. Ranking and weighted scores are unchanged.
+
 ## Command line
 
 ```sh
