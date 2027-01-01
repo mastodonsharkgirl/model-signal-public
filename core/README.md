@@ -45,7 +45,7 @@ Supply a JSON object with exactly the fields shown above. Every field is require
 | direction, weight | `higher` or `lower` and a positive finite number. The weight sum must stay finite when added in metric ID order. If it overflows, rescale all weights by the same factor. |
 | observations | Array with at most one observation per configured metric per model. An empty array is valid. |
 | metric, value | An existing metric ID and a finite number in the inclusive declared range. |
-| source | HTTPS URL without credentials. This is a reference supplied by the caller. Core never verifies the contents. |
+| source | HTTPS URL without credentials, raw whitespace, backslashes or control characters. Percent-encoded paths and query values are preserved. This is a reference supplied by the caller. Core never verifies the contents. |
 
 ## Scoring and output
 
