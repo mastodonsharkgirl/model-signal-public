@@ -89,6 +89,8 @@ Call `tradeoffs(snapshot)` from `examples/tradeoffs.js` to find an eligible alte
 
 ## Command line
 
+Use UTF-8 JSON. All three commands accept one optional byte-order mark at the very start of a file or standard input. A mark inside a JSON string remains part of the value.
+
 ```sh
 node cli.js validate examples/synthetic.json
 node cli.js explain examples/synthetic.json

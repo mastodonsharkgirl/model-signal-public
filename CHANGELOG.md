@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- The CLI now accepts UTF-8 benchmark exports with a single leading byte-order mark from files and standard input.
 - Added an expiry forecast to `explain` for each eligible model, including the first stale UTC date and the metrics due for refresh. Existing JSON input and output stay unchanged.
 - Added an offline `explain` command for score differences, break-even weights and missing or stale evidence. Existing JSON commands are unchanged.
 - Updated the web demo's SVG processing dependencies and added checks for the logo and chart styles. No runtime dependency was added to Core.
