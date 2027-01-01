@@ -42,6 +42,8 @@ node --input-type=module -e "import { requestBudget } from './examples/request-b
 
 `requestBudget(limit, perRequest)` accepts finite nonnegative numbers or `null` for missing inputs. Only a `priced` result has a whole request count. A zero budget buys zero paid requests. A missing amount gives `unknown`, an explicit zero cost gives `free`, and a ratio too large for reliable counting gives `out-of-range`. All three return a null count. Use your own estimate of the marginal cost. Variable token usage, quotas, rate limits and fixed charges may reduce capacity.
 
+Capacity uses the decimal spelling of each supplied number (`String(amount)`) and rounds the count down. For example, `0.3` covers three calls at `0.1`, while `0.29999999999999993` covers only two. Precision already lost before calling the function cannot be recovered. Counts at or above 2⁵⁰ are out of range.
+
 This standalone planning example leaves benchmark inputs, scores and CLI output unchanged. It cannot look up prices, monitor usage or enforce spending limits.
 
 ## Input contract

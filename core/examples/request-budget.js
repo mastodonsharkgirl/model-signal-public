@@ -1,3 +1,11 @@
+// Parse each finite amount's round-trip decimal spelling into integer units.
+// A value such as 2.5e-7 is 25 units of 10^-8.
+function decimal(amount) {
+  const [digits, power = '0'] = String(amount).split('e')
+  const [whole, fraction = ''] = digits.split('.')
+  return { units: BigInt(whole + fraction), exponent: Number(power) - fraction.length }
+}
+
 // Use a monthly limit and a per-request cost in the same currency.
 // Null means the rate or limit is unknown. Zero is an explicit value.
 export function requestBudget(limit, perRequest) {
@@ -8,12 +16,13 @@ export function requestBudget(limit, perRequest) {
   }
   if (limit === null || perRequest === null) return { status: 'unknown', requests: null }
   if (perRequest === 0) return { status: 'free', requests: null }
-  const ratio = limit / perRequest
-  // Recover a whole request lost to floating-point rounding (e.g. 0.3 / 0.1).
-  // At huge ratios, adjacent whole counts are no longer reliably distinguishable.
-  if (ratio >= 2 ** 50) return { status: 'out-of-range', requests: null }
-  const nearest = Math.round(ratio)
-  const requests = Math.abs(ratio - nearest) <= Math.abs(ratio) * 2 * Number.EPSILON
-    ? nearest : Math.floor(ratio)
-  return { status: 'priced', requests }
+  // Put both amounts on one decimal scale. Integer division drops any remainder.
+  const budget = decimal(limit)
+  const price = decimal(perRequest)
+  const exponent = Math.min(budget.exponent, price.exponent)
+  const available = budget.units * 10n ** BigInt(budget.exponent - exponent)
+  const cost = price.units * 10n ** BigInt(price.exponent - exponent)
+  const requests = available / cost
+  if (requests >= 2n ** 50n) return { status: 'out-of-range', requests: null }
+  return { status: 'priced', requests: Number(requests) }
 }
