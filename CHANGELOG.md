@@ -7,6 +7,7 @@
 - Added an offline `explain` command for score differences, break-even weights and missing or stale evidence. Existing JSON commands are unchanged.
 - Updated the web demo's SVG processing dependencies and added checks for the logo and chart styles. No runtime dependency was added to Core.
 - Added a single-file offline chart with a JSON download for every accuracy weight. The chart values come from Core. The browser test passes each downloaded file back through the CLI.
+- Reject raw control characters in benchmark source URLs so the saved evidence matches the reference a URL parser reads.
 - Fixed tradeoff comparisons when distinct measurements normalize to the same score. The example now checks the original values in each metric's preferred direction.
 - Added a seven-step example showing how the relative importance of accuracy and latency changes the ranking. A separate arithmetic check covers the crossover and missing evidence. The SDK scoring rules are unchanged.
 - Fixed an edge case where extreme weights could pass validation in one input order and turn every score into zero. Validation and ranking now share one weight total in metric ID order.

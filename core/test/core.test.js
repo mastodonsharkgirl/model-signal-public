@@ -77,3 +77,30 @@ for (const [name, mutate, field] of [
     assert.throws(() => compare(input), field)
   })
 }
+
+test('evidence references reject raw control characters before URL parsing', () => {
+  const input = sample()
+  const row = input.models[0].observations[1]
+  for (const unsafe of ['tail\u0000', 'be\u0007ll', 'tail\u001f', 'de\u007flete', 'next\u0085line']) {
+    row.source = 'https://example.invalid/observations/' + unsafe
+    for (const run of [validate, compare]) {
+      assert.throws(() => run(input), error => {
+        assert.ok(error instanceof TypeError)
+        assert.match(error.message, /models\[0\]\.observations\[1\]\.source.*control characters/)
+        assert.doesNotMatch(error.message, /example\.invalid/)
+        return true
+      })
+    }
+  }
+})
+
+test('encoded evidence URLs stay byte-for-byte intact in fresh and stale details', () => {
+  const input = sample()
+  const source = 'https://example.invalid/bench%20run?set=one%0Atwo#part-3'
+  input.models[0].observations[1].source = source
+  assert.equal(compare(input).ranked[0].details[1].source, source)
+  input.maxAgeDays = 0
+  const cedar = compare(input).excluded.find(model => model.id === 'cedar')
+  assert.equal(cedar.details[1].status, 'stale')
+  assert.equal(cedar.details[1].source, source)
+})

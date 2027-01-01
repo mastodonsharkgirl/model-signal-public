@@ -54,7 +54,7 @@ export function normalize(value, metric) {
 }
 
 function validSource(source) {
-  if (typeof source !== 'string' || !/^https:\/\/[^/\s]+/i.test(source) || /[\s\\]/.test(source)) return false
+  if (typeof source !== 'string' || !/^https:\/\/[^/\s]+/i.test(source) || /[\s\\\p{Cc}]/u.test(source)) return false
   try {
     const url = new URL(source)
     return !url.username && !url.password
@@ -106,7 +106,7 @@ function prepare(input) {
         'duplicate observation for ' + model.id + ' / ' + row.metric + '. Keep one measurement for this pair.')
       seen.add(row.metric)
       checkValue(row.value, metrics.get(row.metric), field + '.value', model.id)
-      requireField(validSource(row.source), field + '.source', 'expected HTTPS URL without credentials')
+      requireField(validSource(row.source), field + '.source', 'expected HTTPS URL without credentials, whitespace, backslashes or control characters')
       requireField(day(row.observedOn, field + '.observedOn') <= cutoff, field + '.observedOn',
         'after asOf for ' + model.id + ' / ' + row.metric + '. Use evidence dated ' + input.asOf + ' or earlier.')
     }
