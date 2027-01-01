@@ -12,7 +12,8 @@ if (!['validate', 'compare', 'explain'].includes(command) || !path || extra.leng
     const text = readFileSync(path === '-' ? 0 : path, 'utf8')
     let snapshot
     try {
-      snapshot = JSON.parse(text)
+      // A UTF-8 byte-order mark can prefix files exported by Windows tools.
+      snapshot = JSON.parse(text.replace(/^\uFEFF/, ''))
     } catch {
       throw new Error('Invalid JSON')
     }
