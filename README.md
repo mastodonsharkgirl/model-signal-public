@@ -6,7 +6,7 @@ Compare model benchmarks offline with a [JavaScript SDK and CLI](core/). Each re
 
 The repository also contains a [static comparison demo](#web-demo). Both examples use fictional data. No API key, provider account or network access is needed to run Core from a checkout.
 
-After comparing models, you can [estimate monthly request capacity](core/README.md#plan-a-month-of-requests) offline using your own spending limit and cost per request. This optional example uses no provider data and leaves ranking unchanged.
+After comparing models, [estimate monthly request capacity](core/README.md#plan-a-month-of-requests) offline. Supply your spending limit and either a cost per request or [your token counts and quoted rates](core/examples/token-cost.md). These optional examples use no provider feed and leave ranking unchanged.
 
 ## Try it in a minute
 
