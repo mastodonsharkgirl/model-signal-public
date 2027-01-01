@@ -6,6 +6,8 @@ Compare model benchmarks offline with a [JavaScript SDK and CLI](core/). Each re
 
 The repository also contains a [static comparison demo](#web-demo). Both examples use fictional data. No API key, provider account or network access is needed to run Core from a checkout.
 
+After comparing models, you can [estimate monthly request capacity](core/README.md#plan-a-month-of-requests) offline using your own spending limit and cost per request. This optional example uses no provider data and leaves ranking unchanged.
+
 ## Try it in a minute
 
 [Download the interactive example](https://github.com/mastodonsharkgirl/model-signal-public/raw/refs/heads/main/core/examples/weight-lab.html) and open the saved HTML file in a browser. The entire example works offline. Choose **5** to see a tie, then **6** to put Birch ahead. **Download input JSON** saves the exact observations and weights behind the selected point. [View the source](core/examples/weight-lab.html).
